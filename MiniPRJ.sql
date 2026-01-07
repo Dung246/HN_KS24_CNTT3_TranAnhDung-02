@@ -69,7 +69,14 @@ select room_type
 from rooms where price_per_day >1000000;
 
 select check_in,check_out
-from bookings where check_in (year) =2024 ;
+from bookings where year(check_in) =2024 ;
+
+select
+    room_type,
+    count(*) as so_luong_phong
+from rooms
+group by room_type;
+
 
 select rooms_type,room_id 
 from rooms r join bookings b 
